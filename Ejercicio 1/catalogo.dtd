@@ -1,0 +1,38 @@
+<!ELEMENT catalogo (libros, revistas, usuarios, prestamos)>
+<!ATTLIST catalogo fecha CDATA #REQUIRED>
+<!ATTLIST catalogo xmlns:xsi CDATA #IMPLIED>
+<!ATTLIST catalogo xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!-- ATRIBUTOS LIBROS -->
+<!ELEMENT libros (libro+)>
+<!ELEMENT libro (titulo, anio, autores, etiquetas?)>
+<!ATTLIST libro id ID #REQUIRED>
+<!ELEMENT titulo (#PCDATA)>
+<!ELEMENT anio (#PCDATA)>
+<!ELEMENT autores (autor+)>
+<!ELEMENT autor (nombre, orcid?)>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT orcid (#PCDATA)>
+<!ELEMENT etiquetas (etiqueta+)>
+<!ELEMENT etiqueta (#PCDATA)>
+
+<!-- ATRIBUTOS REVISTAS -->
+<!ELEMENT revistas (revista+)>
+<!ELEMENT revista (titulo, anio)>
+<!ATTLIST revista id ID #REQUIRED>
+
+<!-- ATRIBUTOS USUARIOS -->
+<!ELEMENT usuarios (usuario+)>
+<!ELEMENT usuario (nombre, email)>
+<!ATTLIST usuario id ID #REQUIRED>
+<!ELEMENT email (#PCDATA)>
+
+<!-- ATRIBUTOS PRESTAMOS -->
+<!ELEMENT prestamos (prestamo+)>
+<!ELEMENT prestamo (fecha_inicio, fecha_fin?, estado)>
+<!ATTLIST prestamo id ID #REQUIRED>
+<!ATTLIST prestamo itemRef IDREF #REQUIRED>
+<!ATTLIST prestamo usuarioRef IDREF #REQUIRED>
+<!ELEMENT fecha_inicio (#PCDATA)>
+<!ELEMENT fecha_fin (#PCDATA)>
+<!ELEMENT estado (#PCDATA)>

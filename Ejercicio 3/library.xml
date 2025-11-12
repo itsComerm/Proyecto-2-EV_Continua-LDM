@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="library.xsd">
+  <book>
+    <title>Los cuatro acuerdos</title>
+    <author>Don Miguel Ruiz</author>
+    <year>1997</year>
+    <publisher>Amber-Allen Publishing</publisher>
+    <pages>160</pages>
+  </book>
+
+  <book>
+    <title>El alquimista</title>
+    <author>Paulo Coelho</author>
+    <year>1988</year>
+    <publisher>Rocco</publisher>
+    <pages>208</pages>
+  </book>
+
+  <book>
+    <title>El hombre en busca de sentido</title>
+    <author>Viktor Frankl</author>
+    <year>1946</year>
+    <publisher>Beacon Press</publisher>
+    <pages>184</pages>
+  </book>
+</library>

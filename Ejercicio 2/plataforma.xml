@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plataforma xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="plataforma.xsd" fecha_publicacion="2025-11-10">
+  <cursos>
+    <curso id="c1" codigo="JS-101">
+      <titulo>JavaScript desde cero</titulo>
+      <nivel>Inicial</nivel>
+      <modalidad>Online</modalidad>
+      <horas>150</horas>
+      <modulos>
+        <modulo clave="M1">
+          <nombre>Fundamentos de JS</nombre>
+          <horas>50</horas>
+        </modulo>
+        <modulo clave="M2">
+          <nombre>DOM y eventos</nombre>
+          <horas>50</horas>
+        </modulo>
+        <modulo clave="M3">
+          <nombre>Asíncronía</nombre>
+          <horas>50</horas>
+        </modulo>
+      </modulos>
+    </curso>
+
+    <curso id="c2" codigo="PY-200">
+      <titulo>Python para datos</titulo>
+      <nivel>Intermedio</nivel>
+      <modalidad>Híbrida</modalidad>
+      <horas>60</horas>
+    </curso>
+  </cursos>
+
+  <alumnos>
+    <alumno id="a1" nif="12345678A">
+      <nombre>Roger Comerma</nombre>
+      <email>roger@prometeo.com</email>
+      <telefono>600000000</telefono>
+    </alumno>
+    <alumno id="a2" nif="87654321B">
+      <nombre>Jorge Sanchez</nombre>
+      <email>jorge@prometeo.com</email>
+    </alumno>
+  </alumnos>
+
+  <matriculas>
+    <matricula id="m1" alumnoRef="a1" cursoRef="c1">
+      <fecha_alta>2025-09-15</fecha_alta>
+      <estado>activa</estado>
+    </matricula>
+    <matricula id="m2" alumnoRef="a2" cursoRef="c2">
+      <fecha_alta>2025-10-01</fecha_alta>
+      <estado>activa</estado>
+    </matricula>
+  </matriculas>
+
+  <evaluaciones>
+    <evaluacion id="e1" matriculaRef="m1">
+      <instrumento>Examen práctico</instrumento>
+      <convocatoria>Ordinaria</convocatoria>
+      <nota>8.5</nota>
+    </evaluacion>
+    <evaluacion id="e2" matriculaRef="m2">
+      <instrumento>Proyecto final</instrumento>
+      <convocatoria>Extraordinaria</convocatoria>
+      <nota>7.2</nota>
+    </evaluacion>
+  </evaluaciones>
+</plataforma>

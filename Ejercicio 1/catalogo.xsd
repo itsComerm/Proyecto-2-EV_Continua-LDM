@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:simpleType name="anio_tipo">
+    <xs:restriction base="xs:gYear"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="email_usuario">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="isbn_libro">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{13}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="issn_revista">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{4}-\d{3}[\dXx]"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="orcid_autor">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{4}-\d{4}-\d{4}-\d{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="estado_prestamo">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="en_curso"/>
+      <xs:enumeration value="devuelto"/>
+      <xs:enumeration value="retraso"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipo_usuario">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="profesor"/>
+      <xs:enumeration value="alumno"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="catalogo">
+    <xs:complexType>
+      <xs:sequence>
+
+        <xs:element name="libros">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="libro" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="titulo" type="xs:string"/>
+                    <xs:element name="anio" type="anio_tipo"/>
+                    <xs:element name="autores">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="autor" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="nombre" type="xs:string"/>
+                                <xs:element name="orcid" type="orcid_autor" minOccurs="0"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="etiquetas" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="etiqueta" type="xs:string" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="categoria" type="xs:string" use="required"/>
+                  <xs:attribute name="isbn" type="isbn_libro" use="required"/>
+                  <xs:attribute name="paginas" use="optional">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:integer">
+                        <xs:minInclusive value="1"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="revistas">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="revista" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="titulo" type="xs:string"/>
+                    <xs:element name="anio" type="anio_tipo"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="area" type="xs:string" use="required"/>
+                  <xs:attribute name="issn" type="issn_revista" use="required"/>
+                  <xs:attribute name="numero" type="xs:integer" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="usuarios">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="usuario" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="nombre" type="xs:string"/>
+                    <xs:element name="email" type="email_usuario"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="tipo" type="tipo_usuario" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="prestamos">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="prestamo" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="fecha_inicio" type="xs:date"/>
+                    <xs:element name="fecha_fin" type="xs:date" minOccurs="0"/>
+                    <xs:element name="estado" type="estado_prestamo"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="itemRef" type="xs:IDREF" use="required"/>
+                  <xs:attribute name="usuarioRef" type="xs:IDREF" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+      <xs:attribute name="fecha" type="xs:date" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
